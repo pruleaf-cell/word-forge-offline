@@ -14,6 +14,16 @@
   </head>
   <body>
     <div class="bg" aria-hidden="true"></div>
+    <noscript>
+      <div class="fatal">
+        <div class="fatalBox">
+          <div class="fatalTitle">JavaScript Required</div>
+          <div class="fatalBody">
+            Word Forge is a single-page app and needs JavaScript enabled to run.
+          </div>
+        </div>
+      </div>
+    </noscript>
     <header class="topbar">
       <div class="brand">
         <div class="sigil" aria-hidden="true">WF</div>
@@ -137,6 +147,35 @@
       </div>
     </dialog>
 
+    <script>
+      // If anything fails to boot (file:// quirks, extensions, etc.), show a visible error instead of a blank page.
+      (function () {
+        function show(msg) {
+          try {
+            var el = document.getElementById("feedback");
+            if (el) {
+              el.className = "feedback bad";
+              el.textContent = msg;
+            } else {
+              var d = document.createElement("div");
+              d.className = "fatal";
+              d.innerHTML =
+                '<div class="fatalBox"><div class="fatalTitle">Word Forge Error</div><div class="fatalBody"></div></div>';
+              d.querySelector(".fatalBody").textContent = msg;
+              document.body.appendChild(d);
+            }
+          } catch (_) {}
+        }
+        window.addEventListener("error", function (e) {
+          var m = (e && e.message) || "Unexpected error.";
+          show("App error: " + m);
+        });
+        window.addEventListener("unhandledrejection", function (e) {
+          var m = (e && e.reason && (e.reason.message || String(e.reason))) || "Unhandled promise rejection.";
+          show("App error: " + m);
+        });
+      })();
+    </script>
     <script src="./data.js"></script>
     <script src="./app.js"></script>
   </body>

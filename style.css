@@ -233,6 +233,38 @@ button:focus{outline:2px solid rgba(201,184,154,.65); outline-offset:2px}
 
 .hidden{display:none !important}
 
+.fatal{
+  position:fixed;
+  inset:0;
+  display:grid;
+  place-items:center;
+  background:rgba(0,0,0,.72);
+  padding:18px;
+  z-index:9999;
+}
+.fatalBox{
+  width:min(720px, 100%);
+  border:1px solid rgba(225,125,122,.55);
+  border-radius:18px;
+  background:linear-gradient(180deg, rgba(18,24,38,.96), rgba(10,12,16,.92));
+  box-shadow:0 24px 70px rgba(0,0,0,.7);
+  padding:16px;
+}
+.fatalTitle{
+  font-family:var(--sans);
+  font-weight:750;
+  letter-spacing:.4px;
+  color:var(--text);
+}
+.fatalBody{
+  margin-top:10px;
+  font-family:var(--sans);
+  color:var(--muted);
+  font-size:13px;
+  line-height:1.45;
+  word-break:break-word;
+}
+
 .dlg{
   max-width:720px;
   width:calc(100% - 28px);
@@ -277,4 +309,3 @@ button:focus{outline:2px solid rgba(201,184,154,.65); outline-offset:2px}
   .wrap{grid-template-columns:1fr; }
   .modern{font-size:32px}
 }
-
