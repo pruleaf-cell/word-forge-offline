@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="dark" />
+    <title>Word Forge</title>
+    <meta
+      name="description"
+      content="An offline etymology exploration game: trace words back through languages, build mastery, and spot roots."
+    />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath fill='%23e8dfcf' d='M10 46c10-2 16-8 19-15 3-7 4-15 5-21 8 5 18 7 20 18 2 9-3 16-10 19-12 5-23 2-34-1z'/%3E%3Cpath fill='%23c9b89a' d='M15 51c11 4 24 6 37-1 5-3 10-9 10-18 0 12-7 21-18 25-12 4-22 1-29-2z'/%3E%3C/svg%3E" />
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <div class="bg" aria-hidden="true"></div>
+    <header class="topbar">
+      <div class="brand">
+        <div class="sigil" aria-hidden="true">WF</div>
+        <div>
+          <div class="title">Word Forge</div>
+          <div class="subtitle">Etymology practice, quietly adaptive</div>
+        </div>
+      </div>
+      <div class="top-actions">
+        <button id="btnStats" class="ghost" type="button" title="Stats (S)">Stats</button>
+        <button id="btnSettings" class="ghost" type="button" title="Settings (G)">Settings</button>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <section class="card" aria-label="Game">
+        <div class="row">
+          <div class="pill" id="pillMode">Multiple choice</div>
+          <div class="pill" id="pillDepth">Depth 1</div>
+          <div class="pill" id="pillStreak">Streak 0</div>
+        </div>
+
+        <div class="prompt">
+          <div class="wordline">
+            <div class="modern" id="modernWord">-</div>
+            <div class="gloss" id="modernGloss"> </div>
+          </div>
+          <div class="question" id="questionText"> </div>
+        </div>
+
+        <div class="answerArea">
+          <div id="mcArea" class="mc"></div>
+          <div id="ftArea" class="ft hidden">
+            <label class="ftLabel" for="ftInput">Type your answer</label>
+            <div class="ftRow">
+              <input id="ftInput" class="ftInput" autocomplete="off" spellcheck="false" />
+              <button id="btnSubmit" class="primary" type="button">Submit</button>
+            </div>
+            <div class="ftHint" id="ftHint">Accepts minor spelling variants.</div>
+          </div>
+        </div>
+
+        <div class="controls">
+          <button id="btnHint" class="ghost" type="button" title="Hint (H)">Hint</button>
+          <button id="btnShow" class="ghost" type="button" title="Show chain (C)">Show chain</button>
+          <div class="spacer"></div>
+          <button id="btnNext" class="primary" type="button" title="Next (N)">Next</button>
+        </div>
+
+        <div class="feedback" id="feedback" role="status" aria-live="polite"></div>
+        <div class="chain" id="chainBox" aria-label="Etymology chain"></div>
+      </section>
+
+      <section class="side">
+        <section class="card mini" aria-label="Mastery">
+          <div class="miniTitle">Focus</div>
+            <div class="miniBody" id="focusText">-</div>
+          <div class="miniTitle">Cognates</div>
+          <div class="miniBody" id="cognateText">-</div>
+        </section>
+
+        <section class="card mini" aria-label="Keyboard">
+          <div class="miniTitle">Keys</div>
+          <div class="miniBody mono">
+            1-6 pick option<br />
+            Enter submit<br />
+            N next<br />
+            H hint<br />
+            C chain<br />
+            S stats<br />
+            G settings
+          </div>
+        </section>
+      </section>
+    </main>
+
+    <dialog id="dlgStats" class="dlg">
+      <div class="dlgHead">
+        <div class="dlgTitle">Stats</div>
+        <button class="ghost" type="button" data-close>Close</button>
+      </div>
+      <div class="dlgBody" id="statsBody"></div>
+    </dialog>
+
+    <dialog id="dlgSettings" class="dlg">
+      <div class="dlgHead">
+        <div class="dlgTitle">Settings</div>
+        <button class="ghost" type="button" data-close>Close</button>
+      </div>
+      <div class="dlgBody">
+        <div class="setRow">
+          <div>
+            <div class="setLabel">Answer mode</div>
+            <div class="setHelp">Multiple choice is faster; free-text builds recall.</div>
+          </div>
+          <div class="seg">
+            <button id="modeMC" class="segBtn" type="button">MC</button>
+            <button id="modeFT" class="segBtn" type="button">Text</button>
+            <button id="modeMix" class="segBtn" type="button">Mix</button>
+          </div>
+        </div>
+
+        <div class="setRow">
+          <div>
+            <div class="setLabel">Hint strictness</div>
+            <div class="setHelp">Strict gives fewer giveaways.</div>
+          </div>
+          <div class="seg">
+            <button id="hintStrict" class="segBtn" type="button">Strict</button>
+            <button id="hintNormal" class="segBtn" type="button">Normal</button>
+          </div>
+        </div>
+
+        <div class="setRow">
+          <div>
+            <div class="setLabel">Reset</div>
+            <div class="setHelp">Clears progress and personalization from this browser.</div>
+          </div>
+          <button id="btnReset" class="danger" type="button">Reset data</button>
+        </div>
+      </div>
+    </dialog>
+
+    <script src="./data.js"></script>
+    <script src="./app.js"></script>
+  </body>
+</html>
