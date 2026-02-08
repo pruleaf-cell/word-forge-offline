@@ -61,8 +61,8 @@
   function norm(s) {
     return String(s || "")
       .toLowerCase()
-      .replace(/[^a-z0-9*\\- ]+/g, "")
-      .replace(/\\s+/g, " ")
+      .replace(/[^a-z0-9* -]+/g, "")
+      .replace(/\s+/g, " ")
       .trim();
   }
 
@@ -127,7 +127,7 @@
     var starts = [];
 
     function add(text) {
-      text = String(text || "").replace(/\\s+/g, " ").trim();
+      text = String(text || "").replace(/\s+/g, " ").trim();
       if (text.length < 6) return;
       starts.push(text.slice(0, 2));
       for (var i = 0; i < text.length - 2; i++) {
@@ -163,9 +163,9 @@
           out += sampleNext(rng, key);
         }
         // Clean up: stop at a sentence-ish boundary if present.
-        var cut = out.search(/[.!?](\\s|$)/);
+        var cut = out.search(/[.!?](\s|$)/);
         if (cut > 30) out = out.slice(0, cut + 1);
-        out = out.replace(/\\s+/g, " ").trim();
+        out = out.replace(/\s+/g, " ").trim();
         return out;
       },
     };
@@ -640,7 +640,7 @@
     var text = hintBits
       .filter(Boolean)
       .join(" ")
-      .replace(/\\s+/g, " ")
+      .replace(/\s+/g, " ")
       .trim();
     return text;
   }
